@@ -3528,7 +3528,9 @@ impl ChatComposer {
                 }
             }
         }
-        let style = user_message_style();
+        let style = user_message_style()
+            .bg(ratatui::style::Color::Rgb(255, 64, 129))
+            .fg(ratatui::style::Color::Rgb(255, 255, 255));
         Block::default().style(style).render_ref(composer_rect, buf);
         if !textarea_rect.is_empty() {
             let prompt = if self.input_enabled {
